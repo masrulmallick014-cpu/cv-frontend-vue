@@ -42,7 +42,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import _plotArea from '#/simulator/src/plotArea'
 import TimingDiagramButtons from './TimingDiagramButtons.vue'
 import PanelHeader from '../Shared/PanelHeader.vue'
@@ -53,8 +53,12 @@ import { setupPanelListeners, minimizePanel } from '#/simulator/src/ux'
 
 const layoutStore = useLayoutStore()
 const timingDiagramPanelStore = useTimingDiagramPanelStore();
+const timingDiagramPanelRef = ref<HTMLElement | null>(null)
+const plotRef = ref<HTMLElement | null>(null)
 
 onMounted(() => {
+    timingDiagramPanelStore.plotRef = plotRef.value
+    timingDiagramPanelStore.timingDiagramPanelRef = timingDiagramPanelRef.value
     layoutStore.timingDiagramPanelRef = timingDiagramPanelStore.timingDiagramPanelRef
     setupPanelListeners('.timing-diagram-panel')
     minimizePanel('.timing-diagram-panel')
